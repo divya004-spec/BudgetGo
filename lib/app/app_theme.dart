@@ -21,8 +21,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.background,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 13, vertical: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 13,
+          vertical: 15,
+        ),
         hintStyle: const TextStyle(color: AppColors.grey, fontSize: 13),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

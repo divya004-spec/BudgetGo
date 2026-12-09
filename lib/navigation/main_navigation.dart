@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../core/constants/app_colors.dart';
 import '../features/bookings/bookings_screen.dart';
@@ -6,6 +7,7 @@ import '../features/explore/explore_screen.dart';
 import '../features/expenses/expenses_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../state/app_state.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -15,8 +17,6 @@ class MainNavigation extends StatefulWidget {
 }
 
 class _MainNavigationState extends State<MainNavigation> {
-  int selectedIndex = 0;
-
   final List<Widget> screens = const [
     HomeScreen(),
     ExploreScreen(),
@@ -27,15 +27,15 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<AppState>();
+    final selectedIndex = state.tabIndex;
     return Scaffold(
       body: IndexedStack(index: selectedIndex, children: screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
         backgroundColor: Colors.white,
         indicatorColor: AppColors.mint,
-        onDestinationSelected: (index) {
-          setState(() => selectedIndex = index);
-        },
+        onDestinationSelected: state.goToTab,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

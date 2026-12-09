@@ -10,4 +10,6 @@ class AppColors {
   static const Color grey = Color(0xFF858C87);
   static const Color success = Color(0xFF34845A);
   static const Color border = Color(0xFFE5E5DD);
+  static const Color danger = Color(0xFFC0463B);
+  static const Color warning = Color(0xFFC77A2B);
 }

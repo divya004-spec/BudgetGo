@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'app/budget_go_app.dart';
+import 'state/app_state.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const BudgetGoApp());
+  final appState = await AppState.load();
+  runApp(
+    ChangeNotifierProvider<AppState>.value(
+      value: appState,
+      child: const BudgetGoApp(),
+    ),
+  );
 }
